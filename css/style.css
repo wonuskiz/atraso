@@ -84,12 +84,12 @@
 
   --total-bg-empty: rgba(255,255,255,0.05);
   --total-border-empty: 1px dashed rgba(255,255,255,0.2);
-  --total-bg-full: rgba(205,132,114,0.14);
-  --total-border-full: 1px solid rgba(205,132,114,0.4);
+  --total-bg-full: rgba(76,122,94,0.22);
+  --total-border-full: 1px solid rgba(76,122,94,0.55);
   --total-label-empty: #B4AFCB;
-  --total-label-full: var(--salmon);
+  --total-label-full: #9FCBAC;
   --total-value-empty: #8C87A6;
-  --total-value-full: #F7F8EF;
+  --total-value-full: #C8E6CE;
 
   --note-title: #F0D9CF;
   --note-text: rgba(247,248,239,0.85);
@@ -497,7 +497,8 @@ body {
 .useful-link i:first-child { font-size: 16px; color: var(--purple); }
 [data-theme="dark"] .useful-link i:first-child { color: var(--salmon); }
 .useful-link span { font-size: 12.5px; font-weight: 600; flex: 1; color: var(--ink); }
-.useful-link i:last-child { font-size: 13px; color: var(--help); }
+.useful-link i:last-child { font-size: 13px; color: var(--salmon); }
+[data-theme="dark"] .useful-link i:last-child { color: var(--help); }
 
 /* ---------- Rodapé / admin link ---------- */
 .footer-link {
