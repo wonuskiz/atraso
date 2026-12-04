@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin · Calculadora de Atraso · Wonuskiz Cegs</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/tabler-icons.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+
+    <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema claro e escuro">
+      <i class="ti ti-sun icon-sun" aria-hidden="true"></i>
+      <i class="ti ti-moon icon-moon" aria-hidden="true"></i>
+      <span class="knob"></span>
+    </button>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="eyebrow">Wonuskiz Cegs</div>
+        <div class="title">Acesso da GOM</div>
+        <div class="subtitle" id="headerSub">faça login para gerenciar a calculadora de atraso</div>
+      </div>
+
+      <!-- Estado: não logada -->
+      <div id="loginState">
+        <div class="card-body">
+          <div class="lock-icon-circle"><i class="ti ti-lock" aria-hidden="true"></i></div>
+          <p class="status-line">essa área é restrita à administração.<br/>entre com a conta google autorizada para continuar.</p>
+          <div class="gsi-wrap">
+            <button id="btnLogin" class="btn-primary" style="max-width:220px;">Entrar com Google</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado: logada mas sem permissão -->
+      <div id="deniedState" style="display:none;">
+        <div class="card-body">
+          <div class="denied">
+            🚫 Esse e-mail não tem permissão para acessar o painel admin.<br>
+            Fale com quem administra a calculadora se isso for um engano.
+          </div>
+          <div class="gsi-wrap">
+            <button id="btnLogoutDenied" class="btn-text" style="margin:0 auto;">
+              <i class="ti ti-logout" aria-hidden="true"></i> trocar de conta
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado: logada e autorizada -->
+      <div id="adminState" style="display:none;">
+        <div class="user-bar">
+          <i class="ti ti-user-circle" aria-hidden="true"></i>
+          <span id="welcomeMsg"></span>
+        </div>
+
+        <div class="card-body">
+
+          <div class="text-block">
+            <div class="text-block-title">configurações da taxa de atraso</div>
+            <div class="text-block-desc">esses valores são usados por todos os cálculos feitos na calculadora pública. alterações entram em vigor assim que forem salvas.</div>
+          </div>
+
+          <div class="config-box">
+            <div class="field-block">
+              <label for="taxaInput">taxa de atraso (R$ por dia, por item)</label>
+              <input type="number" id="taxaInput" inputmode="decimal" step="0.01" placeholder="0,25" />
+              <div class="current-value" id="taxaAtual"></div>
+            </div>
+            <div class="field-block">
+              <label for="prazoInput">prazo máximo (dias)</label>
+              <input type="number" id="prazoInput" inputmode="numeric" step="1" placeholder="20" />
+              <div class="current-value" id="prazoAtual"></div>
+            </div>
+          </div>
+
+          <button id="btnSave" class="btn-primary">salvar alterações</button>
+          <div class="save-msg" id="saveMsg"></div>
+
+          <button id="btnLogout" class="btn-text">
+            <i class="ti ti-logout" aria-hidden="true"></i> sair da conta
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <a href="index.html" class="footer-link">← Voltar para a calculadora</a>
+
+  </div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/theme.js?v=20261204a"></script>
+  <script src="js/config.js?v=20261204a"></script>
+  <script src="js/sheets-read.js?v=20261204a"></script>
+  <script src="js/admin.js?v=20261204a"></script>
+</body>
+</html>

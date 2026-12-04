@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calculadora de Atraso · Wonuskiz Cegs</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/tabler-icons.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+
+    <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema claro e escuro">
+      <i class="ti ti-sun icon-sun" aria-hidden="true"></i>
+      <i class="ti ti-moon icon-moon" aria-hidden="true"></i>
+      <span class="knob"></span>
+    </button>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="eyebrow">Wonuskiz Cegs</div>
+        <div class="title">Calculadora de atraso</div>
+        <div class="subtitle">consulte o valor total a pagar por CEG, com a taxa de atraso incluída!</div>
+      </div>
+
+      <div class="ticker-wrap">
+        <div class="ticker-track">
+          <span class="ticker-item">atraso de pagamento</span><span class="ticker-star">&#9734;</span><span class="ticker-item">taxa por item/dia</span><span class="ticker-star">&#9734;</span><span class="ticker-item">prazo de 20 dias</span><span class="ticker-star">&#9734;</span><span class="ticker-item">atraso de pagamento</span><span class="ticker-star">&#9734;</span><span class="ticker-item">taxa por item/dia</span><span class="ticker-star">&#9734;</span><span class="ticker-item">prazo de 20 dias</span><span class="ticker-star">&#9734;</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <div class="text-block">
+          <div class="text-block-title">Como usar a calculadora</div>
+          <div class="text-block-desc">o cálculo da taxa de atraso é feito por CEG, assim como o preenchimento do formulário de pagamento. se você tem itens atrasados de mais de uma CEG, calcule uma por vez — use "calcular outra CEG" pra reiniciar a calculadora.</div>
+        </div>
+
+        <div class="field-block tight divider-top">
+          <label for="cegInput">nome da ceg</label>
+          <input id="cegInput" placeholder="ex: do it photocards" />
+        </div>
+
+        <button id="resetBtn" type="button" class="btn-outline" style="margin-bottom:18px;">
+          <i class="ti ti-refresh" aria-hidden="true"></i>calcular outra ceg
+        </button>
+
+        <div id="rows"></div>
+
+        <button id="addRow" type="button" class="btn-outline" style="margin-bottom:16px;">
+          <i class="ti ti-plus" aria-hidden="true"></i>adicionar set
+        </button>
+
+        <div class="total-box" id="totalBox">
+          <div class="row">
+            <span class="label" id="totalLabel">total a pagar</span>
+            <span class="value" id="grandTotal">preencha os campos acima</span>
+          </div>
+        </div>
+
+        <div class="lost-note" id="lostNote" style="display:none;">
+          <i class="ti ti-info-circle" aria-hidden="true"></i> itens com prazo expirado (destacados acima) não entram no total a pagar — o item foi perdido.
+        </div>
+
+        <div class="note">
+          <div class="note-title">📌 LEMBRE-SE!</div>
+          <div class="note-text" id="noteText"></div>
+        </div>
+
+        <div class="useful-links">
+          <div class="useful-links-title">Links úteis</div>
+          <div class="useful-links-list">
+            <a href="#" id="formPagamento" target="_blank" rel="noopener" class="useful-link">
+              <i class="ti ti-file-text" aria-hidden="true"></i>
+              <span>Forms de pagamento</span>
+              <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+            </a>
+            <a href="#" id="planilhaCegs" target="_blank" rel="noopener" class="useful-link">
+              <i class="ti ti-list-details" aria-hidden="true"></i>
+              <span>Planilha das CEGs (Masterlist)</span>
+              <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+            </a>
+            <a href="#" id="regras" target="_blank" rel="noopener" class="useful-link">
+              <i class="ti ti-shield-check" aria-hidden="true"></i>
+              <span>Regras e termos da comunidade</span>
+              <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <a href="admin.html" class="footer-link">Acesso da GOM</a>
+
+  </div>
+
+  <script src="js/theme.js?v=20261204a"></script>
+  <script src="js/config.js?v=20261204a"></script>
+  <script src="js/sheets-read.js?v=20261204a"></script>
+  <script src="js/calculator.js?v=20261204a"></script>
+</body>
+</html>
